@@ -118,7 +118,12 @@ export function destroySession(req, res) {
   if (token) {
     db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hashToken(token));
   }
-  res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+  res.clearCookie(SESSION_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.COOKIE_SECURE === 'true',
+    path: '/',
+  });
 }
 
 export function getSessionAdmin(req) {

@@ -61,6 +61,8 @@ initSchema();
 ensureEnvAdmin();
 
 const app = express();
+// Trust Render / reverse proxy headers (HTTPS & client IP for login rate limiting)
+app.set('trust proxy', 1);
 app.use(
   helmet({
     contentSecurityPolicy: false,
